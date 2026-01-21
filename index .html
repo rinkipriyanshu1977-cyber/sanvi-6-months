@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 6 Months Saanvi 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to top, #ffd6e8, #fff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 380px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.header {
+    padding: 20px;
+    text-align: center;
+    background: #ff85c1;
+    color: white;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.header p {
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+.content {
+    padding: 20px;
+    text-align: center;
+}
+
+.bouquet {
+    margin-top: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+svg {
+    width: 200px;
+}
+
+.photo-frame {
+    margin-top: -30px;
+    display: flex;
+    justify-content: center;
+}
+
+.photo-frame img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 5px solid #ffb6d9;
+    object-fit: cover;
+    background: white;
+}
+
+.btn {
+    display: block;
+    width: 80%;
+    margin: 14px auto;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    font-size: 1rem;
+    background: #ff69b4;
+    color: white;
+    cursor: pointer;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.popup.active {
+    display: flex;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 300px;
+    text-align: center;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.card h2 {
+    color: #ff69b4;
+}
+
+.close {
+    margin-top: 15px;
+    background: #ff85c1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h1>Happy 6 Months 💖</h1>
+        <p>For Saanvi, with all my love 🌸</p>
+    </div>
+
+    <div class="content">
+
+        <!-- Bouquet -->
+        <div class="bouquet">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="40" r="18" fill="#ff4d6d"/>
+                <circle cx="70" cy="60" r="18" fill="#ff85a1"/>
+                <circle cx="130" cy="60" r="18" fill="#ff85a1"/>
+                <circle cx="85" cy="80" r="18" fill="#ffc2d1"/>
+                <circle cx="115" cy="80" r="18" fill="#ffc2d1"/>
+                <rect x="95" y="90" width="10" height="70" fill="#4caf50"/>
+            </svg>
+        </div>
+
+        <!-- PHOTO (YOUR UPLOADED IMAGE) -->
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="Us ❤️">
+        </div>
+
+        <button class="btn" onclick="openPopup('love')">💌 Love Note</button>
+        <button class="btn" onclick="openPopup('gift')">🎁 Surprise</button>
+        <button class="btn" onclick="openPopup('promise')">💍 Promise</button>
+
+    </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="card" id="popupContent"></div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_8bdfbaec83.mp3">
+</audio>
+
+<script>
+function openPopup(type) {
+    document.getElementById("music").play();
+
+    const content = {
+        love: `
+            <h2>💖 My Saanvi</h2>
+            <p>
+            These six months with you have been full of smiles, warmth and love ✨  
+            Thank you for being my happiest place ❤️
+            </p>
+            <button class="btn close" onclick="closePopup()">Close</button>
+        `,
+        gift: `
+            <h2>💐 A Small Surprise</h2>
+            <p>
+            A bouquet full of love, laughter and memories —  
+            just like us 💕
+            </p>
+            <button class="btn close" onclick="closePopup()">Close</button>
+        `,
+        promise: `
+            <h2>💍 A Promise</h2>
+            <p>
+            I promise to stand by you, care for you,  
+            and choose you every single day 💖
+            </p>
+            <button class="btn close" onclick="closePopup()">Close</button>
+        `
+    };
+
+    document.getElementById("popupContent").innerHTML = content[type];
+    document.getElementById("popup").classList.add("active");
+}
+
+function closePopup() {
+    document.getElementById("popup").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
